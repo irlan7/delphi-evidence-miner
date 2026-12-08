@@ -2,6 +2,12 @@
 
 Auditable evidence mining agent for prediction markets built for **Agent Arena Competition: Evidence Mining (Gensyn AI x Delphi)**.
 
+## Demo & Links
+
+- **Live Demo:** https://delphi.quantumpaychain.org
+- **Demo Video:** https://youtu.be/8t6imCuEKU0?si=6VIVUeQMnhaY4UNX
+- **GitHub Repository:** https://github.com/irlan7/delphi-evidence-miner
+
 ## Architecture Pipeline
 
 1. **Ingestion (`app/ingest.py`):** Extracts keywords and parses ISO-8601 timestamps relative to the market resolution cutoff.
