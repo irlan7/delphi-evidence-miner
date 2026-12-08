@@ -1,0 +1,65 @@
+[
+  {
+    "market_id": "delphi-eth-etf-inflows-q4-2026",
+    "source_name": "Institutional Flow Ledger",
+    "source_url": "https://example.org/ledger/eth-etf-q4-2026",
+    "source_tier": 0.88,
+    "published_at": "2026-11-28T10:00:00+00:00",
+    "claim_text": "Cumulative spot Ethereum ETF net inflows reached +$1.42B through late November 2026 with sustained institutional allocations.",
+    "stance": "PRO"
+  },
+  {
+    "market_id": "delphi-eth-etf-inflows-q4-2026",
+    "source_name": "Market Analytics Digest",
+    "source_url": "https://example.org/analytics/eth-flows-weekly",
+    "source_tier": 0.76,
+    "published_at": "2026-12-02T14:30:00+00:00",
+    "claim_text": "Several trading weeks saw net outflows during macro volatility, partially offsetting early quarter inflows.",
+    "stance": "CONTRA"
+  },
+  {
+    "market_id": "delphi-eth-etf-inflows-q4-2026",
+    "source_name": "Institutional Flow Ledger Mirror",
+    "source_url": "https://example.org/ledger/eth-etf-q4-2026?utm_source=mirror",
+    "source_tier": 0.85,
+    "published_at": "2026-11-28T10:05:00+00:00",
+    "claim_text": "Cumulative spot Ethereum ETF net inflows reached +$1.42B through late November 2026 with sustained institutional allocations.",
+    "stance": "PRO"
+  },
+  {
+    "market_id": "delphi-ai-agent-verifiable-compute-2026",
+    "source_name": "Verifiable ML Research Index",
+    "source_url": "https://example.org/benchmarks/verifiable-inference-2026",
+    "source_tier": 0.90,
+    "published_at": "2026-10-19T08:00:00+00:00",
+    "claim_text": "Decentralized compute protocols published reproducible proof-of-inference latency and verification cost benchmarks in 2026.",
+    "stance": "PRO"
+  },
+  {
+    "market_id": "delphi-ai-agent-verifiable-compute-2026",
+    "source_name": "Distributed Systems Notes",
+    "source_url": "https://example.org/notes/zkml-overhead-2026",
+    "source_tier": 0.78,
+    "published_at": "2026-11-05T11:20:00+00:00",
+    "claim_text": "High-parameter model verification still faces proof-generation overhead on consumer hardware.",
+    "stance": "CONTRA"
+  },
+  {
+    "market_id": "delphi-indonesia-qris-crossborder-2026",
+    "source_name": "ASEAN Payments Observer",
+    "source_url": "https://example.org/payments/qris-asean-2026",
+    "source_tier": 0.84,
+    "published_at": "2026-09-15T06:00:00+00:00",
+    "claim_text": "Pilot discussions and technical sandbox testing for additional ASEAN QRIS cross-border corridors progressed in 2026.",
+    "stance": "PRO"
+  },
+  {
+    "market_id": "delphi-indonesia-qris-crossborder-2026",
+    "source_name": "Policy Tracker Archive",
+    "source_url": "https://example.org/policy/bi-announcements-2026",
+    "source_tier": 0.80,
+    "published_at": "2026-11-20T09:15:00+00:00",
+    "claim_text": "No formal signing ceremony or final bilateral launch notice was recorded in the tracker archive prior to late November 2026.",
+    "stance": "CONTRA"
+  }
+]

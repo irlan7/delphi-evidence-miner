@@ -1,0 +1,14 @@
+services:
+  evidence-miner:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - CACHE_DB_PATH=/app/.cache/evidence_cache.sqlite
+      - CACHE_TTL_SECONDS=900
+    volumes:
+      - ./data:/app/data:ro
+      - miner_cache:/app/.cache
+
+volumes:
+  miner_cache:

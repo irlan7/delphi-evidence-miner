@@ -1,0 +1,23 @@
+[
+  {
+    "market_id": "delphi-eth-etf-inflows-q4-2026",
+    "question": "Will US spot Ethereum ETFs record net positive inflows across Q4 2026 prior to December 12, 2026?",
+    "resolution_criteria": "Resolves YES if cumulative net flows reported by primary issuer/market trackers between Oct 1, 2026 and Dec 12, 2026 are strictly positive.",
+    "cutoff_iso": "2026-12-12T00:00:00+07:00",
+    "outcomes": ["YES", "NO"]
+  },
+  {
+    "market_id": "delphi-ai-agent-verifiable-compute-2026",
+    "question": "Will at least two major decentralized AI or compute networks publish production verifiable inference benchmarks in 2026?",
+    "resolution_criteria": "Resolves YES upon verifiable technical release notes or benchmark reports from at least two distinct networks in calendar year 2026.",
+    "cutoff_iso": "2026-12-31T23:59:59+07:00",
+    "outcomes": ["YES", "NO"]
+  },
+  {
+    "market_id": "delphi-indonesia-qris-crossborder-2026",
+    "question": "Will Bank Indonesia announce an expansion of QRIS cross-border interoperability with an additional ASEAN partner in 2026?",
+    "resolution_criteria": "Resolves YES if an official Bank Indonesia announcement or press release confirms a new ASEAN QRIS cross-border linkage in 2026.",
+    "cutoff_iso": "2026-12-31T23:59:59+07:00",
+    "outcomes": ["YES", "NO"]
+  }
+]

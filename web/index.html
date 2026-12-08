@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delphi Evidence Miner — Agent Arena</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --border: #253358;
+      --text: #e6ecf8;
+      --muted: #95a4c6;
+      --accent: #4ea8de;
+      --pro: #2ec4b6;
+      --contra: #ff6b6b;
+      --warn: #ffbe0b;
+    }
+    * { box-sizing: border-box; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin-bottom: 18px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    select, input, textarea {
+      width: 100%; background: #0c1326; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 12px;
+    }
+    button {
+      background: var(--accent); color: #061021; font-weight: 700;
+      border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .metric { background: #0c1326; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .metric .k { font-size: 12px; color: var(--muted); }
+    .metric .v { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .ev-item { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    .PRO { background: rgba(46,196,182,0.18); color: var(--pro); }
+    .CONTRA { background: rgba(255,107,107,0.18); color: var(--contra); }
+    .NEUTRAL { background: rgba(255,190,11,0.18); color: var(--warn); }
+    code { color: #90e0ef; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Delphi Evidence Miner</h1>
+    <div class="sub">Auditable Evidence Mining Agent for Prediction Markets (Gensyn AI x Delphi)</div>
+
+    <div class="card">
+      <label for="presetSelect">Load Demo Market</label>
+      <select id="presetSelect"></select>
+
+      <label for="questionInput">Prediction Market Question</label>
+      <input id="questionInput" type="text" />
+
+      <label for="criteriaInput">Resolution Criteria</label>
+      <textarea id="criteriaInput" rows="2"></textarea>
+
+      <label for="extraUrlInput">Optional Remote JSON Evidence Feed URL (with automatic fallback)</label>
+      <input id="extraUrlInput" type="text" placeholder="https://..." />
+
+      <button id="mineBtn" onclick="runMine()">Mine & Verify Evidence</button>
+    </div>
+
+    <div id="resultPanel" class="card" style="display:none;"></div>
+  </div>
+
+  <script>
+    let markets = [];
+
+    async function init() {
+      const res = await fetch('/api/markets');
+      markets = await res.json();
+      const sel = document.getElementById('presetSelect');
+      markets.forEach((m, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = m.question;
+        sel.appendChild(opt);
+      });
+      sel.onchange = () => applyPreset(Number(sel.value));
+      if (markets.length > 0) applyPreset(0);
+    }
+
+    function applyPreset(idx) {
+      const m = markets[idx];
+      if (!m) return;
+      document.getElementById('questionInput').value = m.question;
+      document.getElementById('criteriaInput').value = m.resolution_criteria;
+    }
+
+    async function runMine() {
+      const idx = Number(document.getElementById('presetSelect').value || 0);
+      const base = markets[idx] || {
+        market_id: 'custom-market',
+        cutoff_iso: '2026-12-31T23:59:59+07:00',
+        outcomes: ['YES', 'NO']
+      };
+      const payload = {
+        market: {
+          market_id: base.market_id,
+          question: document.getElementById('questionInput').value,
+          resolution_criteria: document.getElementById('criteriaInput').value,
+          cutoff_iso: base.cutoff_iso,
+          outcomes: base.outcomes
+        },
+        extra_sources_url: document.getElementById('extraUrlInput').value || null
+      };
+      const res = await fetch('/api/mine', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      renderBundle(data);
+    }
+
+    function renderBundle(d) {
+      const panel = document.getElementById('resultPanel');
+      panel.style.display = 'block';
+      const itemsHtml = d.evidence_items.map(ev => `
+        <div class="ev-item">
+          <span class="badge ${ev.stance}">${ev.stance}</span>
+          <strong>${ev.source_name}</strong> — Confidence: <strong>${ev.confidence_score.toFixed(4)}</strong>
+          (Credibility: ${ev.credibility_score.toFixed(2)}, Relevance: ${ev.relevance_score.toFixed(2)}, Dupes merged: ${ev.duplicate_count})
+          <div>${ev.claim_text}</div>
+          <div><small>URL: <code>${ev.canonical_url}</code> | Published: ${ev.published_at}</small></div>
+        </div>
+      `).join('');
+
+      panel.innerHTML = `
+        <h3>Status: ${d.verification_status}</h3>
+        <div class="grid">
+          <div class="metric"><div class="k">Overall Confidence</div><div class="v">${d.overall_confidence.toFixed(4)}</div></div>
+          <div class="metric"><div class="k">Uncertainty</div><div class="v">${d.uncertainty.toFixed(4)}</div></div>
+          <div class="metric"><div class="k">Net Support Score</div><div class="v">${d.arguments.net_support_score.toFixed(4)}</div></div>
+          <div class="metric"><div class="k">Bundle ID</div><div class="v"><code>${d.bundle_id}</code></div></div>
+        </div>
+        <p><strong>Bundle SHA-256:</strong> <code>${d.bundle_hash}</code></p>
+        <p><strong>PRO Arguments:</strong> ${d.arguments.pro_summary}</p>
+        <p><strong>CONTRA Arguments:</strong> ${d.arguments.contra_summary}</p>
+        <h4>Evidence Items (${d.evidence_items.length})</h4>
+        ${itemsHtml}
+      `;
+    }
+
+    init();
+  </script>
+</body>
+</html>
